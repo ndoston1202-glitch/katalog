@@ -44,6 +44,12 @@
     },
     from:builder,
     storage:{from(){return{ async upload(p,blob){ files[p]=URL.createObjectURL(blob); if(blob.size<400000){ try{ const r=new FileReader(); r.onload=()=>{ try{ const k=JSON.parse(localStorage.getItem('demo_files')||'{}'); k[p]=r.result; localStorage.setItem('demo_files',JSON.stringify(k)); }catch(_){} }; r.readAsDataURL(blob);}catch(_){} } return{data:{path:p},error:null}}, async remove(p){window.__removed=(window.__removed||[]).concat(p);return{data:[],error:null}} }}},
+    rpc(name, a){
+      const map={admin_create_user:()=>({action:'create',username:a.p_username,password:a.p_password,full_name:a.p_full_name,role:a.p_role}),
+        admin_set_password:()=>({action:'update',id:a.p_id,password:a.p_password}),admin_set_role:()=>({action:'update',id:a.p_id,role:a.p_role}),
+        admin_delete_user:()=>({action:'delete',id:a.p_id})};
+      return client.functions.invoke('x',{body:map[name]()}).then(r=>r.data&&r.data.error?{data:null,error:new Error(r.data.error)}:{data:null,error:null});
+    },
     functions:{ async invoke(name,{body}){
       const a=body.action;
       if(a==='list') return {data:{users:db.profiles},error:null};

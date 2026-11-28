@@ -652,7 +652,7 @@
     try {
       users = (await API.users("list")).users || [];
     } catch (err) {
-      box.innerHTML = `<div class="empty">Ro'yxatni olib bo'lmadi: ${esc(err.message)}<br><small>"admin-users" funksiyasi o'rnatilganini tekshiring (SETUP.md).</small></div>`;
+      box.innerHTML = `<div class="empty">Ro'yxatni olib bo'lmadi: ${esc(err.message)}</div>`;
       return;
     }
     const meId = state.profile.id;

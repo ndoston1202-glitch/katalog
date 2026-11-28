@@ -20,5 +20,5 @@ Yetkazib beruvchi tashkilot uchun mahsulotlar katalogi: veb-sayt va Android ilov
 | `config.js` | Supabase manzili va kaliti |
 | `demo.js` | sozlanmagan holatdagi demo rejim |
 | `i18n.js`, `icons.js` | tarjimalar, kategoriya ikonkalari |
-| `supabase/` | baza sxemasi, namuna ma'lumotlar, `admin-users` funksiyasi |
+| `supabase/setup.sql` | Supabase uchun bitta sozlash fayli |
 | `.github/workflows/android.yml` | APK'ni avtomatik yig'ish |

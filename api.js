@@ -153,22 +153,24 @@
       check(await sb.from("settings").upsert({ key, value }));
     },
 
-    // ---------- admin: foydalanuvchilar (Edge Function orqali) ----------
-    async users(action, payload) {
-      const { data, error } = await sb.functions.invoke("admin-users", {
-        body: Object.assign({ action }, payload || {}),
-      });
-      if (error) {
-        // Funksiya qaytargan xabarni olishga harakat qilamiz
-        let msg = error.message;
-        try {
-          const body = await error.context.json();
-          if (body && body.error) msg = body.error;
-        } catch (_) { /* ignore */ }
-        throw new Error(msg);
+    // ---------- admin: foydalanuvchilar (bazadagi xavfsiz funksiyalar orqali) ----------
+    async users(action, p) {
+      p = p || {};
+      if (action === "list") {
+        const users = check(await sb.from("profiles").select("*").order("created_at", { ascending: true }));
+        return { users };
       }
-      if (data && data.error) throw new Error(data.error);
-      return data;
+      if (action === "create") {
+        check(await sb.rpc("admin_create_user", {
+          p_username: p.username, p_password: p.password, p_full_name: p.full_name || "", p_role: p.role || "staff",
+        }));
+      } else if (action === "update") {
+        if (p.password) check(await sb.rpc("admin_set_password", { p_id: p.id, p_password: p.password }));
+        if (p.role) check(await sb.rpc("admin_set_role", { p_id: p.id, p_role: p.role }));
+      } else if (action === "delete") {
+        check(await sb.rpc("admin_delete_user", { p_id: p.id }));
+      }
+      return { ok: true };
     },
   };
 })();
