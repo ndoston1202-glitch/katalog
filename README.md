@@ -1,16 +1,24 @@
-# katalog
+# Katalog
 
-Mahsulotlar katalogi: kategoriyalar → ichki kategoriyalar → mahsulotlar → mahsulot sahifasi (rasm + tavsif).
+Yetkazib beruvchi tashkilot uchun mahsulotlar katalogi: veb-sayt va Android ilova (APK).
 
-## Ishga tushirish
-`index.html` faylini brauzerda oching. Server shart emas.
+- Kirish login va parol bilan. **Admin** mahsulot, kategoriya va xodimlarni boshqaradi, **xodimlar** katalogni faqat ko'radi.
+- Kategoriyalar, ichki kategoriyalar, qidiruv, saralash, narx bo'yicha filtr, sevimlilar.
+- Bir nechta rasm, **360° aylantirish**, **3D model** (aylantirish va kattalashtirish).
+- Chegirma va "Yangi" belgilari, 3 til (o'zbek, rus, ingliz), tungi rejim.
+- PWA: kompyuter yoki telefonga o'rnatiladi, internetsiz oxirgi ma'lumotni ko'rsatadi.
 
-## Mahsulot qo'shish
-Barcha kategoriya va mahsulotlar `data.js` faylida. Yangi mahsulot uchun `products` ro'yxatiga
-bitta blok qo'shing. Rasm uchun `images/` papkasiga fayl qo'yib, `image: "images/nomi.jpg"` deb yozing.
+**Sozlash:** [SETUP.md](SETUP.md)
 
-## Fayllar
-- `index.html` — sahifa
-- `style.css` — ko'rinish
-- `app.js` — ilova mantiqi
-- `data.js` — kategoriyalar va mahsulotlar
+## Tuzilishi
+| Fayl | Vazifasi |
+|---|---|
+| `index.html`, `style.css` | sahifa va ko'rinish |
+| `app.js` | katalog, kirish, profil |
+| `admin.js` | admin panel |
+| `api.js` | Supabase bilan ishlash |
+| `config.js` | Supabase manzili va kaliti |
+| `demo.js` | sozlanmagan holatdagi demo rejim |
+| `i18n.js`, `icons.js` | tarjimalar, kategoriya ikonkalari |
+| `supabase/` | baza sxemasi, namuna ma'lumotlar, `admin-users` funksiyasi |
+| `.github/workflows/android.yml` | APK'ni avtomatik yig'ish |
